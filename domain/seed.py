@@ -27,7 +27,10 @@ def seed(conn):
         if module.current(conn, record["ref"]) is None:
             module.apply(conn, record, "operator")
     conn.execute('INSERT OR IGNORE INTO team_access VALUES(?,?)', ('team-7', team_proof('team-7', 'demo-group-7')))
-    conn.executemany('INSERT OR IGNORE INTO booking_evidence VALUES(?,?,?,?,?,?)', [
+    conn.executemany(
+        'INSERT OR IGNORE INTO booking_evidence '
+        '(policy, edition, section, paragraph, min_hours, answer_ref) '
+        'VALUES (?,?,?,?,?,?)', [
         ('policy-7', 3, 'P7-3', '预约时数填写本次上机窗口，排班确认后可改。', 2, 'answer-7'),
         ('policy-7', 3, 'P7-4', '跨夜预约需要值班签收。', 8, 'answer-7'),
     ])

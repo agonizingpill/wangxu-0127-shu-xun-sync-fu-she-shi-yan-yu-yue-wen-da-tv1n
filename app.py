@@ -17,6 +17,7 @@ def parser():
     commands = root.add_subparsers(dest="action", required=True)
     commands.add_parser("seed", help="Install demo records without resetting existing state")
     commands.add_parser("demo", help="Replay the business example in a temporary database")
+    commands.add_parser("booking-check", help="Run the 100-proposal x 8-edition acceptance check")
     commands.add_parser("api", help="Serve the authenticated HTTP API")
     commands.add_parser("gateway", help="Forward HTTP traffic to the API container")
     call = commands.add_parser("call", help="Invoke a business command on the local database")
@@ -56,6 +57,11 @@ def main(argv=None):
             outcome = dispatch.invoke(args.command, json.loads(args.body), args.role, args.database, args.request_key)
         elif args.action == "commands":
             outcome = {"commands": dispatch.list_for(args.role)}
+        elif args.action == "booking-check":
+            from domain import booking_scenario
+            report = booking_scenario.run_check(args.database)
+            print(dispatch.canonical(report))
+            return 0 if report.get("ok") else 1
         elif args.action == "seed":
             outcome = seed(args.database)
         elif args.action == "demo":

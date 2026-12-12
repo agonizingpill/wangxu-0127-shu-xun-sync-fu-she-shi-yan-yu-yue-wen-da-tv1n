@@ -1,5 +1,6 @@
 """CLI and HTTP command table for 束询 · 同步辐射实验预约问答."""
 from domain import beams, policies, teams, proposals, answers
+from domain import booking_rules, booking_scenario
 
 ALL = ("viewer", "operator", "admin")
 TEAM = ("operator", "admin")
@@ -31,6 +32,13 @@ OPERATIONS = {
     'history-answer': (answers.history, TEAM),
     'withdraw-answer': (answers.withdraw, ADMIN),
     'list-answer': (answers.available, ALL),
+    # 预约问答的回执、章号追溯与晚到撤回记录。
+    'inspect-receipt': (booking_rules.inspect_receipt, ALL),
+    'receipt-by-chapter': (booking_rules.receipts_by_chapter, ALL),
+    'list-chapters': (booking_rules.list_chapters, ALL),
+    'withdraw-chapter': (booking_rules.withdraw_chapter, ADMIN),
+    'withdraw-edition': (booking_rules.withdraw_edition, ADMIN),
+    'booking-scenario': (booking_scenario.seed_command, TEAM),
 }
 
 # Reads and policy-sensitive outcomes observe the newest upstream versions.
@@ -59,6 +67,12 @@ NO_REPLAY = frozenset({
     'history-answer',
     'withdraw-answer',
     'list-answer',
+    'inspect-receipt',
+    'receipt-by-chapter',
+    'list-chapters',
+    'withdraw-chapter',
+    'withdraw-edition',
+    'booking-scenario',
 })
 
 

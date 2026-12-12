@@ -1,0 +1,36 @@
+{
+  "beams": {
+    "ref": "beam-7",
+    "station": "B7",
+    "energy": 840
+  },
+  "policies": {
+    "ref": "policy-7",
+    "beam_key": "beam-7",
+    "edition": 3,
+    "active": true,
+    "beams": "beam-7"
+  },
+  "teams": {
+    "ref": "team-7",
+    "team": "氢谱组",
+    "policy_key": "policy-7",
+    "allowed": true,
+    "policies": "policy-7"
+  },
+  "proposals": {
+    "ref": "proposal-7",
+    "team_key": "team-7",
+    "beam_key": "beam-7",
+    "hours": 6,
+    "teams": "team-7",
+    "beams": "beam-7"
+  },
+  "answers": {
+    "ref": "answer-7",
+    "proposal_key": "proposal-7",
+    "evidence": "P7-3",
+    "cited": true,
+    "proposals": "proposal-7"
+  }
+}
